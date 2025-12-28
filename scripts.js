@@ -35,6 +35,9 @@ toggleMusic.addEventListener('click', () => {
     musicStatus.textContent = '你关牛魔的关👎';
     isPlaying = false;
 
+    // Flash red when music is turned off
+    flashScreen('red');
+
     // Automatically turn music back on after 3 seconds
     setTimeout(() => {
         if (!isPlaying) { // Only play if it's still off
@@ -42,12 +45,34 @@ toggleMusic.addEventListener('click', () => {
         toggleMusic.textContent = '⏸️';
         musicStatus.textContent = '起爆中👍';
         isPlaying = true;
+        flashScreen('green');
         }
     }, 3000);
+
     } else {
     bgMusic.play();
     toggleMusic.textContent = '⏸️';
     musicStatus.textContent = '起爆中👍';
     isPlaying = true;
+
+    // Flash green when music is turned on
+    flashScreen('green');
     }
 });
+
+// Function to flash the screen with a color
+function flashScreen(color) {
+    const flashOverlay = document.getElementById('flashOverlay');
+
+    // Reset any existing classes and add the color class
+    flashOverlay.className = 'flash-overlay';
+    flashOverlay.classList.add(color);
+
+    // Make the overlay visible
+    flashOverlay.style.opacity = '1';
+
+    // Hide the overlay after a short time
+    setTimeout(() => {
+        flashOverlay.style.opacity = '0';
+    }, 300); // Flash duration of 300ms
+}
